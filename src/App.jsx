@@ -21,24 +21,26 @@ function App() {
 }
 
 function Faqs({ data }) {
+  const [openIndex, setOpenIndex] = useState(null);
+
   return (
     <div className="accordion">
       {data.map((item, i) => (
-        <FaqsItems item={item} num={i} key={i} />
+        <FaqsItems
+          item={item}
+          key={i}
+          num={i}
+          isOpen={openIndex === i}
+          onToggle={() => setOpenIndex(openIndex === i ? null : i)}
+        />
       ))}
     </div>
   );
 }
 
-function FaqsItems({ item, num }) {
-  const [isOpen, setIsOpen] = useState(false);
-
-  function handleToogle() {
-    setIsOpen((isOpen) => !isOpen);
-  }
-
+function FaqsItems({ item, num, isOpen, onToggle }) {
   return (
-    <div className={`item ${isOpen ? "open" : ""}`} onClick={handleToogle}>
+    <div className={`item ${isOpen ? "open" : ""}`} onClick={onToggle}>
       <p className="number">{num < 9 ? `0${num + 1}` : num + 1}</p>
       <p className="title">{item.title}</p>
       <p className="icon">{isOpen ? "-" : "+"}</p>
